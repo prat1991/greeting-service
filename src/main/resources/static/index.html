@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Greeting Service</title>
+</head>
+<body>
+  <h1>Greeting Service</h1>
+
+  <input id="name" placeholder="Your name">
+  <button id="greet-btn">Greet me</button>
+  <p id="greeting"></p>
+
+  <script>
+    document.getElementById('greet-btn').addEventListener('click', async () => {
+      const name = document.getElementById('name').value;
+      const res  = await fetch('/api/greeting?name=' + encodeURIComponent(name));
+      const data = await res.json();
+      document.getElementById('greeting').textContent = data.message;
+    });
+  </script>
+</body>
+</html>
